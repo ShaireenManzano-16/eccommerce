@@ -1,0 +1,277 @@
+body {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: #ffffff;
+}
+
+/* Navbar Styling */
+.navbar {
+    background: transparent;
+    padding-top: 20px;
+}
+.nav-link {
+    color: #000 !important;
+    font-size: 16px;
+    margin-right: 15px;
+}
+.nav-link.active {
+    border-bottom: 2px solid #426633;
+    padding-bottom: 5px;
+}
+
+
+
+/* Hero Section */
+.hero-section {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-right: 250px; 
+}
+.hero-text {
+    padding-left: 10%;
+    z-index: 2; 
+}
+.hero-text h1 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+.hero-text p {
+    font-size: 1.2rem;
+    color: #555;
+}
+.hero-image {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 550px;  
+    height: 920px; 
+    object-fit: cover;
+}
+
+/* Product Card */
+.product-card {
+    border-radius: 15px;
+    overflow: hidden;
+    background: #fff;
+    padding-bottom: 70px; /* Space for bottom section */
+    position: relative;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+.product-card img {
+    width: 100%;
+    display: block;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+.product-details {
+    position: absolute;
+    bottom: -18px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    background: white;
+    padding: 50px;
+    border-radius: 40px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+.product-details img {
+    width: 35px;
+}
+
+/* Skincare Section */
+.skincare-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 0;
+    width: 100vw;
+    height: 100vh;
+}
+.tile {
+    padding: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.text-section {
+    background: #f8f9fa;
+    flex-direction: column;
+    text-align: left;
+    padding: 25px;
+    font-size: 16px;
+}
+.image-section img {
+    max-width: 100%;
+    height: auto;
+}
+.text-highlight {
+    font-weight: bold;
+    font-size: 32px;
+}
+
+/* KNOW MORE Header */
+.know-more-header {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 120px 0;
+    position: relative;
+    z-index: 1; /* Keeps black background behind */
+}
+.know-more-header h2 {
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+}
+.know-more-header h2::before,
+.know-more-header h2::after {
+    content: "";
+    display: inline-block;
+    width: 50px;
+    height: 2px;
+    background-color: white;
+    position: absolute;
+    top: 50%;
+}
+.know-more-header h2::before { left: -60px; }
+.know-more-header h2::after { right: -60px; }
+
+/* White Background Section */
+.cards-container {
+    background-color: white;
+    padding-top: 100px;
+    padding-bottom: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Cards */
+.card-custom {
+    border: none;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    background-color: white;
+    position: relative;
+}
+.card-custom:hover {
+    transform: translateY(-5px);
+}
+.card-custom img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+.card-body h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+.card-body p {
+    color: gray;
+    font-size: 14px;
+}
+
+/* Move Cards Up Into Black Header */
+.cards-wrapper {
+    position: absolute;
+    top: -80px; /* Adjusted for better overlap */
+    left: 0;
+    right: 0;
+    z-index: 3;
+}
+
+/* Center Cards & Add White Background */
+.card-wrapper {
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    margin: 0 10px; /* Horizontal spacing between cards */
+}
+
+footer a {
+    text-decoration: none;
+}
+
+/* Responsive Design - Media Queries */
+
+/* Mobile Devices (up to 767px) */
+@media (max-width: 767px) {
+    .navbar {
+        padding-top: 10px;
+    }
+    .nav-link {
+        font-size: 14px;
+        margin-right: 10px;
+    }
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        padding: 20px;
+    }
+    .hero-text {
+        padding: 0;
+    }
+    .hero-image {
+        position: static;
+        width: 100%;
+        height: auto;
+        transform: none;
+    }
+    .skincare-section {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .product-details {
+        position: static;
+        transform: none;
+        padding: 20px;
+        border-radius: 20px;
+    }
+    .know-more-header {
+        padding: 60px 0;
+    }
+    .know-more-header h2::before,
+    .know-more-header h2::after {
+        width: 30px;
+    }
+    .cards-wrapper {
+        position: static;
+        margin-top: 20px;
+    }
+    .card-custom {
+        margin: 10px 0;
+    }
+}
+
+/* Tablets (768px to 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .nav-link {
+        font-size: 15px;
+    }
+    .hero-section {
+        padding: 40px;
+    }
+    .hero-image {
+        width: 400px;
+        height: auto;
+    }
+    .skincare-section {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 10px;
+    }
+    .cards-wrapper {
+        top: -40px;
+    }
+}
